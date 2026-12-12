@@ -1,0 +1,10 @@
+.img-box { aspect-ratio: 3 / 4; background: var(--pink-soft); overflow: hidden; border-radius: 4px; }
+.img-box img { width: 100%; height: 100%; object-fit: cover; }
+.no-img { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--navy); }
+.price { color: var(--navy); font-size: 1.5rem; font-weight: 600; }
+.out { color: red; font-weight: 600; }
+.low { color: #b35a00; }
+.qty { width: 90px; }
+.review { border-bottom: 1px solid #eee; padding: 0.75rem 0; }
+.stars { color: #e0a800; margin-left: 0.75rem; }
+.review-form { max-width: 520px; }

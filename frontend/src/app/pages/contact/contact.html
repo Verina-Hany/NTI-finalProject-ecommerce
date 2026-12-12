@@ -1,0 +1,24 @@
+<div class="contact-box">
+  <h1 class="mb-4">Contact us</h1>
+
+  @if (info()) { <div class="alert alert-success">{{ info() }}</div> }
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+  <form #f="ngForm" (ngSubmit)="send(f)">
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input class="form-control" name="name" [(ngModel)]="name" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" name="email" [(ngModel)]="email" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Message</label>
+      <textarea class="form-control" rows="5" name="message" [(ngModel)]="message" required></textarea>
+    </div>
+    <button class="btn-brand" [disabled]="f.invalid || sending()">
+      {{ sending() ? 'Sending...' : 'Send message' }}
+    </button>
+  </form>
+</div>

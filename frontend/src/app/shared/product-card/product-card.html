@@ -1,0 +1,17 @@
+<a [routerLink]="['/products', product().slug]" class="card-link">
+  <div class="img-box">
+    @if (imageUrl()) {
+      <img [src]="imageUrl()" [alt]="product().name" />
+    } @else {
+      <div class="no-img">No image</div>
+    }
+  </div>
+  <h3 class="name">{{ product().name }}</h3>
+  <p class="price">{{ product().price | number }} EGP</p>
+
+  @if (product().outOfStock) {
+    <p class="out">Out of stock</p>
+  } @else if (product().stock !== undefined) {
+    <p class="low">Only {{ product().stock }} left</p>
+  }
+</a>

@@ -1,0 +1,59 @@
+<h1 class="mb-3">Categories</h1>
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6">
+    <div class="admin-card">
+      <h5>Add a category</h5>
+      <div class="d-flex gap-2">
+        <input class="form-control" placeholder="For example: Men" [ngModel]="newCategory()" (ngModelChange)="newCategory.set($event)" />
+        <button class="btn-brand" (click)="addCategory()">Add</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="admin-card">
+      <h5>Add a subcategory</h5>
+      <div class="d-flex gap-2">
+        <select class="form-select" [ngModel]="subParent()" (ngModelChange)="subParent.set($event)">
+          <option value="">Category...</option>
+          @for (c of categories(); track c._id) { <option [value]="c.slug">{{ c.name }}</option> }
+        </select>
+        <input class="form-control" placeholder="For example: Pants" [ngModel]="subName()" (ngModelChange)="subName.set($event)" />
+        <button class="btn-brand" (click)="addSub()">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@for (c of categories(); track c._id) {
+  <div class="admin-card">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ c.name }}</strong>
+        <span [class]="'badge ms-2 ' + (c.isActive ? 'bg-success' : 'bg-secondary')">{{ c.isActive ? 'Visible' : 'Hidden' }}</span>
+      </div>
+      <div>
+        <button class="btn btn-sm btn-outline-secondary me-1" (click)="rename(c, false)">Rename</button>
+        <button class="btn btn-sm btn-outline-secondary me-1" (click)="toggle(c, false)">{{ c.isActive ? 'Hide' : 'Show' }}</button>
+        <button class="btn btn-sm btn-outline-danger" (click)="remove(c, false)">Delete</button>
+      </div>
+    </div>
+
+    @for (s of c.subCategories; track s._id) {
+      <div class="d-flex justify-content-between align-items-center sub">
+        <div>
+          {{ s.name }}
+          <span [class]="'badge ms-2 ' + (s.isActive ? 'bg-success' : 'bg-secondary')">{{ s.isActive ? 'Visible' : 'Hidden' }}</span>
+        </div>
+        <div>
+          <button class="btn btn-sm btn-outline-secondary me-1" (click)="rename(s, true)">Rename</button>
+          <button class="btn btn-sm btn-outline-secondary me-1" (click)="toggle(s, true)">{{ s.isActive ? 'Hide' : 'Show' }}</button>
+          <button class="btn btn-sm btn-outline-danger" (click)="remove(s, true)">Delete</button>
+        </div>
+      </div>
+    }
+  </div>
+} @empty {
+  <p>No categories yet.</p>
+}

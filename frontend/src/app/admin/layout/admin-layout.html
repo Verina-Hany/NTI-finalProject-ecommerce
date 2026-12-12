@@ -1,0 +1,21 @@
+<div class="admin">
+  <aside class="admin-side">
+    <a routerLink="/admin" class="logo">VOILA</a>
+    <small>Admin panel</small>
+
+    <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+    <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+    <a routerLink="/admin/categories" routerLinkActive="active">Categories</a>
+    <a routerLink="/admin/reviews" routerLinkActive="active">Reviews</a>
+    <a routerLink="/admin/messages" routerLinkActive="active">Messages</a>
+    <a routerLink="/admin/faq" routerLinkActive="active">FAQ</a>
+    <a routerLink="/admin/pages" routerLinkActive="active">Terms &amp; Privacy</a>
+    <a routerLink="/admin/social" routerLinkActive="active">Social links</a>
+    <a routerLink="/home" class="back">← Back to the store</a>
+  </aside>
+
+  <section class="admin-main">
+    <router-outlet />
+  </section>
+</div>

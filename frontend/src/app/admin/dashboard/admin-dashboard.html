@@ -1,0 +1,82 @@
+<h1>Dashboard</h1>
+
+@if (data(); as d) {
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <a class="stat" routerLink="/admin/orders"><span>{{ d.pendingOrders }}</span>Pending orders</a>
+    </div>
+    <div class="col-md-4">
+      <a class="stat" routerLink="/admin/reviews"><span>{{ d.pendingTestimonials }}</span>Reviews waiting</a>
+    </div>
+    <div class="col-md-4">
+      <a class="stat" routerLink="/admin/messages"><span>{{ d.unseenMessages }}</span>Unseen messages</a>
+    </div>
+  </div>
+
+  <h3>Low stock (3 or less)</h3>
+  @if (d.lowStock.length === 0) {
+    <p>All products have enough stock.</p>
+  } @else {
+    <table class="table">
+      <tr><th>Product</th><th>Stock</th></tr>
+      @for (p of d.lowStock; track p._id) {
+        <tr>
+          <td>{{ p.name }}</td>
+          <td [class]="p.stock === 0 ? 'text-danger fw-bold' : ''">{{ p.stock === 0 ? 'Out of stock' : p.stock }}</td>
+        </tr>
+      }
+    </table>
+  }
+}
+
+<h3 class="mt-5">Sales report</h3>
+<p class="text-muted">Orders that were rejected, cancelled or refunded are not counted. Prices are the prices at the time of sale.</p>
+
+<div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+  <div><label class="form-label">From</label><input type="date" class="form-control" name="from" [(ngModel)]="from" /></div>
+  <div><label class="form-label">To</label><input type="date" class="form-control" name="to" [(ngModel)]="to" /></div>
+  <button class="btn-brand" (click)="loadReport()">Show report</button>
+</div>
+
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+@if (report(); as r) {
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat"><span>{{ r.current.total | number }}</span>Total sales (EGP)</div></div>
+    <div class="col-md-3"><div class="stat"><span>{{ r.current.ordersCount }}</span>Orders</div></div>
+    <div class="col-md-3"><div class="stat"><span>{{ r.current.itemsSold }}</span>Items sold</div></div>
+    <div class="col-md-3">
+      <div class="stat">
+        @if (r.changePercent === null) {
+          <span>—</span>No sales in the period before
+        } @else {
+          <span [class]="r.changePercent >= 0 ? 'text-success' : 'text-danger'">
+            {{ r.changePercent > 0 ? '+' : '' }}{{ r.changePercent }}%
+          </span>
+          Compared with the period before ({{ r.previous.total | number }} EGP)
+        }
+      </div>
+    </div>
+  </div>
+
+  <h5>Sales per day</h5>
+  @for (d of r.current.byDay; track d.date) {
+    <div class="bar-row">
+      <span class="bar-date">{{ d.date }}</span>
+      <div class="bar" [style.width.%]="(d.total / maxDay()) * 100"></div>
+      <span class="bar-value">{{ d.total | number }} EGP ({{ d.orders }} orders)</span>
+    </div>
+  } @empty {
+    <p>No sales in this period.</p>
+  }
+
+  @if (r.current.topProducts.length) {
+    <h5 class="mt-4">Top products</h5>
+    <table class="table">
+      <tr><th>Product</th><th>Sold</th><th>Revenue</th></tr>
+      @for (p of r.current.topProducts; track p.name) {
+        <tr><td>{{ p.name }}</td><td>{{ p.qty }}</td><td>{{ p.revenue | number }} EGP</td></tr>
+      }
+    </table>
+  }
+}

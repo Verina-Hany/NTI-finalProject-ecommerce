@@ -1,0 +1,21 @@
+<h1 class="mb-3">FAQ</h1>
+
+<div class="admin-card mb-4">
+  <h5>{{ editingId() ? 'Edit question' : 'Add a question' }}</h5>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <input class="form-control mb-2" placeholder="Question" [ngModel]="question()" (ngModelChange)="question.set($event)" />
+  <textarea class="form-control mb-2" rows="3" placeholder="Answer" [ngModel]="answer()" (ngModelChange)="answer.set($event)"></textarea>
+  <button class="btn-brand me-2" (click)="save()">Save</button>
+  @if (editingId()) { <button class="btn btn-outline-secondary" (click)="clear()">Cancel</button> }
+</div>
+
+@for (f of faqs(); track f._id) {
+  <div class="admin-card">
+    <strong>{{ f.question }}</strong>
+    <p class="my-2">{{ f.answer }}</p>
+    <button class="btn btn-sm btn-outline-secondary me-2" (click)="edit(f)">Edit</button>
+    <button class="btn btn-sm btn-outline-danger" (click)="remove(f)">Delete</button>
+  </div>
+} @empty {
+  <p>No questions yet.</p>
+}

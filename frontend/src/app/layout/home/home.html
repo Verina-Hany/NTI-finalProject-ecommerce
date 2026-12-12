@@ -1,0 +1,23 @@
+<section class="hero text-center">
+  <h1>VOILA</h1>
+  <p>Clothes for Women, Men and kids.</p>
+  <a routerLink="/products" class="btn-brand">Shop now</a>
+</section>
+
+@if (newArrivals().length) {
+  <h2 class="section-title">New Arrivals</h2>
+  <div class="row row-cols-2 row-cols-md-4 g-4">
+    @for (p of newArrivals(); track p._id) {
+      <div class="col"><app-product-card [product]="p" /></div>
+    }
+  </div>
+}
+
+@if (bestSellers().length) {
+  <h2 class="section-title">Best Sellers</h2>
+  <div class="row row-cols-2 row-cols-md-4 g-4">
+    @for (p of bestSellers(); track p._id) {
+      <div class="col"><app-product-card [product]="p" /></div>
+    }
+  </div>
+}

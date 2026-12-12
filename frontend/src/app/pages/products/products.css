@@ -1,0 +1,3 @@
+.filters a { text-decoration: none; color: var(--navy); }
+.filters a:hover { border-bottom: 2px solid var(--pink); }
+.cat { font-weight: 600; }

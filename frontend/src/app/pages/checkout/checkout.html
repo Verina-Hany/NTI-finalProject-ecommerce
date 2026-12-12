@@ -1,0 +1,51 @@
+<h1 class="mb-4">Checkout</h1>
+
+@if (cart.items().length === 0) {
+  <p>Your cart is empty.</p>
+  <a routerLink="/products" class="btn-brand">Start shopping</a>
+} @else {
+  <div class="row g-5">
+    <div class="col-md-7">
+      <h3>Delivery address</h3>
+      @for (a of addresses(); track a._id) {
+        <label class="address d-block">
+          <input type="radio" name="address" [checked]="selectedId() === a._id" (change)="selectedId.set(a._id)" />
+          {{ a.details }}
+          @if (a.isDefault) { <span class="badge bg-secondary ms-2">Default</span> }
+        </label>
+      } @empty {
+        <p>You have no saved address yet. Add one below.</p>
+      }
+
+      <div class="d-flex gap-2 mt-3">
+        <input class="form-control" name="newAddress" placeholder="New address" [(ngModel)]="newAddress" />
+        <button class="btn btn-outline-secondary" (click)="addAddress()">Add</button>
+      </div>
+
+      <h3 class="mt-4">Phone number</h3>
+      <input class="form-control" name="phone" placeholder="Leave empty to use your account phone" [(ngModel)]="phone" />
+    </div>
+
+    <div class="col-md-5">
+      <h3>Order summary</h3>
+      @if (cart.hasPriceChange()) {
+        <div class="alert alert-warning">Some prices changed. You pay today's prices shown here.</div>
+      }
+      @for (line of cart.items(); track line.productId) {
+        <div class="d-flex justify-content-between py-1">
+          <span>{{ line.name }} × {{ line.qty }}</span>
+          <span>{{ line.currentPrice * line.qty | number }} EGP</span>
+        </div>
+      }
+      <hr />
+      <h4 class="d-flex justify-content-between"><span>Total</span><span>{{ cart.total() | number }} EGP</span></h4>
+
+      @if (error()) {
+        <div class="alert alert-danger mt-3">{{ error() }}</div>
+      }
+      <button class="btn-brand w-100 mt-3" (click)="placeOrder()" [disabled]="!selectedId() || placing()">
+        {{ placing() ? 'Please wait...' : 'Place order' }}
+      </button>
+    </div>
+  </div>
+}

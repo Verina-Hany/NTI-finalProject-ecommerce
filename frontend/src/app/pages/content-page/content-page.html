@@ -1,0 +1,8 @@
+@if (page(); as p) {
+  <h1 class="mb-4">{{ p.title }}</h1>
+  <div class="content">{{ p.content }}</div>
+} @else if (empty()) {
+  <p>This page has no content yet.</p>
+} @else {
+  <p>Loading...</p>
+}

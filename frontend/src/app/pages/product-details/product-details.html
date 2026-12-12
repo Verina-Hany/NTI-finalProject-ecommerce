@@ -1,0 +1,75 @@
+@if (notFound()) {
+  <div class="text-center py-5">
+    <h2>Product not found</h2>
+    <a routerLink="/products" class="btn-brand">Back to shop</a>
+  </div>
+} @else if (product(); as p) {
+  <div class="row g-5">
+    <div class="col-md-5">
+      <div class="img-box">
+        @if (imageUrl()) {
+          <img [src]="imageUrl()" [alt]="p.name" />
+        } @else {
+          <div class="no-img">No image</div>
+        }
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <h1>{{ p.name }}</h1>
+      <p class="price">{{ p.price | number }} EGP</p>
+      <p>{{ p.desc }}</p>
+
+      @if (p.outOfStock) {
+        <p class="out">Out of stock</p>
+      } @else {
+        @if (p.stock !== undefined) {
+          <p class="low">Only {{ p.stock }} left</p>
+        }
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <input type="number" min="1" class="form-control qty" name="qty" [(ngModel)]="qty" />
+          <button class="btn-brand" (click)="addToCart()">Add to cart</button>
+        </div>
+        @if (cartInfo()) {
+          <div class="alert alert-success">{{ cartInfo() }} — <a routerLink="/cart">view cart</a></div>
+        }
+        @if (cartError()) {
+          <div class="alert alert-danger">{{ cartError() }}</div>
+        }
+      }
+    </div>
+  </div>
+
+  <hr class="my-5" />
+
+  <h2>Customer reviews</h2>
+  @for (r of reviews(); track r._id) {
+    <div class="review">
+      <strong>{{ r.name }}</strong>
+      <span class="stars">{{ stars(r.rating) }}</span>
+      <p>{{ r.message }}</p>
+    </div>
+  } @empty {
+    <p>No reviews yet.</p>
+  }
+
+  <h3 class="mt-4">Write a review</h3>
+  @if (auth.isLoggedIn()) {
+    @if (reviewInfo()) { <div class="alert alert-success">{{ reviewInfo() }}</div> }
+    @if (reviewError()) { <div class="alert alert-danger">{{ reviewError() }}</div> }
+    <form #f="ngForm" (ngSubmit)="sendReview()" class="review-form">
+      <select class="form-select mb-3" name="rating" [(ngModel)]="rating">
+        <option [ngValue]="5">5 stars</option>
+        <option [ngValue]="4">4 stars</option>
+        <option [ngValue]="3">3 stars</option>
+        <option [ngValue]="2">2 stars</option>
+        <option [ngValue]="1">1 star</option>
+      </select>
+      <textarea class="form-control mb-3" name="message" rows="3" [(ngModel)]="message" required
+                placeholder="Tell us what you think"></textarea>
+      <button class="btn-brand" [disabled]="f.invalid">Send review</button>
+    </form>
+  } @else {
+    <p><a routerLink="/login">Login</a> to write a review.</p>
+  }
+}

@@ -1,0 +1,19 @@
+<h1 class="mb-3">Messages</h1>
+
+@for (m of messages(); track m._id) {
+  <div [class]="'admin-card ' + (m.isSeen ? '' : 'unseen')">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <div>
+        <strong>{{ m.name }}</strong> ({{ m.email }})
+        <span class="text-muted ms-2">{{ m.createdAt | date: 'medium' }}</span>
+      </div>
+      @if (!m.isSeen) { <span class="badge bg-warning text-dark">New</span> }
+    </div>
+    <p class="my-2">{{ m.message }}</p>
+    @if (!m.isSeen) {
+      <button class="btn btn-sm btn-outline-secondary" (click)="markSeen(m)">Mark as seen</button>
+    }
+  </div>
+} @empty {
+  <p>No messages yet.</p>
+}

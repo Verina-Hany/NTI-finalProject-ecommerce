@@ -1,0 +1,52 @@
+<h1 class="mb-4">Your cart</h1>
+
+@if (cart.items().length === 0) {
+  <p>Your cart is empty.</p>
+  <a routerLink="/products" class="btn-brand">Start shopping</a>
+} @else {
+
+  @if (cart.hasPriceChange()) {
+    <div class="alert alert-warning">
+      The price of some items changed since you added them. You will pay today's price.
+    </div>
+  }
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @for (line of cart.items(); track line.productId) {
+    <div class="line d-flex gap-3 align-items-center">
+      <div class="thumb">
+        @if (imageUrl(line)) { <img [src]="imageUrl(line)" [alt]="line.name" /> }
+      </div>
+
+      <div class="flex-grow-1">
+        <a [routerLink]="['/products', line.slug]">{{ line.name }}</a>
+        @if (line.isPriceChanged) {
+          <div class="changed">
+            Price changed: <s>{{ line.oldPrice | number }}</s> → <strong>{{ line.currentPrice | number }} EGP</strong>
+          </div>
+        } @else {
+          <div>{{ line.currentPrice | number }} EGP</div>
+        }
+        @if (!line.inStock) {
+          <div class="out">Out of stock</div>
+        }
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-secondary btn-sm" (click)="change(line, line.qty - 1)" [disabled]="line.qty <= 1">−</button>
+        <span>{{ line.qty }}</span>
+        <button class="btn btn-outline-secondary btn-sm" (click)="change(line, line.qty + 1)">+</button>
+      </div>
+
+      <div class="line-total">{{ line.currentPrice * line.qty | number }} EGP</div>
+      <button class="btn btn-link text-danger" (click)="remove(line)">Remove</button>
+    </div>
+  }
+
+  <div class="d-flex justify-content-between align-items-center mt-4">
+    <h3>Total: {{ cart.total() | number }} EGP</h3>
+    <a routerLink="/checkout" class="btn-brand">Checkout</a>
+  </div>
+}

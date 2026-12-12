@@ -1,0 +1,14 @@
+<h1 class="mb-4">Frequently asked questions</h1>
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (faqs().length === 0) {
+  <p>No questions yet.</p>
+}
+
+@for (f of faqs(); track f._id) {
+  <details class="faq">
+    <summary>{{ f.question }}</summary>
+    <p>{{ f.answer }}</p>
+  </details>
+}

@@ -1,0 +1,39 @@
+<h1 class="mb-4">My orders</h1>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (orders().length === 0) {
+  <p>You have no orders yet.</p>
+}
+
+@for (o of orders(); track o._id) {
+  <div class="order">
+    <div class="d-flex justify-content-between flex-wrap">
+      <div>
+        <strong>Order {{ o._id.slice(-6) }}</strong>
+        <span class="text-muted ms-2">{{ o.createdAt | date: 'medium' }}</span>
+      </div>
+      <span class="badge" [class]="'badge ' + statusClass(o.status)">{{ o.status }}</span>
+    </div>
+
+    @for (i of o.items; track i.product) {
+      <div class="d-flex justify-content-between py-1">
+        <span>{{ i.name }} × {{ i.qty }}</span>
+        <span>{{ i.price * i.qty | number }} EGP</span>
+      </div>
+    }
+
+    <hr />
+    <div class="small text-muted">Deliver to: {{ o.address }} — {{ o.phone }}</div>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+      <strong>Total: {{ o.total | number }} EGP</strong>
+      @if (canCancel(o)) {
+        <button class="btn btn-outline-danger btn-sm" (click)="cancel(o)">Cancel order</button>
+      }
+    </div>
+  </div>
+}

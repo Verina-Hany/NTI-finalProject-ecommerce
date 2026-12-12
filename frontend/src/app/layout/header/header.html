@@ -1,0 +1,28 @@
+<nav class="header">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between py-3">
+    <a routerLink="/home" class="logo">VOILA</a>
+
+    <div class="links">
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/products" routerLinkActive="active">Shop</a>
+      @for (c of categories(); track c._id) {
+        <a routerLink="/products" [queryParams]="{ category: c.slug }">{{ c.name }}</a>
+      }
+    </div>
+
+    <div class="links">
+      <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.count() }})</a>
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/orders" routerLinkActive="active">My orders</a>
+        @if (auth.isAdmin()) {
+          <a routerLink="/admin">Admin</a>
+        }
+        <span class="hello">Hi, {{ auth.user()?.name }}</span>
+        <a href="javascript:void(0)" (click)="logout()">Logout</a>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+        <a routerLink="/signup" routerLinkActive="active">Sign up</a>
+      }
+    </div>
+  </div>
+</nav>

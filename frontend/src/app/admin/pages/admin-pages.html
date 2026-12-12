@@ -1,0 +1,16 @@
+<h1 class="mb-3">Terms, Privacy and Copyrights</h1>
+
+<div class="admin-card">
+  <select class="form-select mb-3 w-auto" [ngModel]="slug()" (ngModelChange)="onSlug($event)">
+    <option value="terms">Terms &amp; Conditions</option>
+    <option value="privacy">Privacy</option>
+    <option value="copyrights">Copyrights</option>
+  </select>
+
+  @if (info()) { <div class="alert alert-success">{{ info() }}</div> }
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+  <input class="form-control mb-2" placeholder="Page title" [ngModel]="title()" (ngModelChange)="title.set($event)" />
+  <textarea class="form-control mb-3" rows="12" placeholder="Write the page here" [ngModel]="text()" (ngModelChange)="text.set($event)"></textarea>
+  <button class="btn-brand" (click)="save()">Save page</button>
+</div>

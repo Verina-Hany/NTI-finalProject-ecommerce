@@ -1,0 +1,27 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Reviews</h1>
+  <select class="form-select w-auto" [ngModel]="filter()" (ngModelChange)="onFilter($event)">
+    <option value="Pending">Pending</option>
+    <option value="Accepted">Accepted</option>
+    <option value="Rejected">Rejected</option>
+    <option value="">All</option>
+  </select>
+</div>
+
+@for (r of reviews(); track r._id) {
+  <div class="admin-card">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <div>
+        <strong>{{ r.name }}</strong>
+        <span class="stars ms-2">{{ stars(r.rating) }}</span>
+        <span class="text-muted ms-2">on {{ r.product?.name }} — {{ r.createdAt | date: 'medium' }}</span>
+      </div>
+      <span class="badge bg-light text-dark">{{ r.status }}</span>
+    </div>
+    <p class="my-2">{{ r.message }}</p>
+    <button class="btn btn-sm btn-success me-2" (click)="setStatus(r, 'Accepted')" [disabled]="r.status === 'Accepted'">Accept</button>
+    <button class="btn btn-sm btn-outline-danger" (click)="setStatus(r, 'Rejected')" [disabled]="r.status === 'Rejected'">Reject</button>
+  </div>
+} @empty {
+  <p>No reviews here.</p>
+}

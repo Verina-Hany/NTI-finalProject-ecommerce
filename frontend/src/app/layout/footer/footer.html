@@ -1,0 +1,19 @@
+<footer class="footer text-center py-4">
+  <div class="links mb-2">
+    <a routerLink="/faq">FAQ</a>
+    <a routerLink="/contact">Contact us</a>
+    <a routerLink="/page/terms">Terms &amp; Conditions</a>
+    <a routerLink="/page/privacy">Privacy</a>
+    <a routerLink="/page/copyrights">Copyrights</a>
+  </div>
+
+  <div class="social mb-2">
+    @if (social().facebook) { <a [href]="social().facebook" target="_blank">Facebook</a> }
+    @if (social().instagram) { <a [href]="social().instagram" target="_blank">Instagram</a> }
+    @if (social().twitter) { <a [href]="social().twitter" target="_blank">Twitter</a> }
+    @if (social().tiktok) { <a [href]="social().tiktok" target="_blank">TikTok</a> }
+    @if (social().whatsapp) { <a [href]="social().whatsapp" target="_blank">WhatsApp</a> }
+  </div>
+
+  <div>© 2026 VOILA. All rights reserved.</div>
+</footer>

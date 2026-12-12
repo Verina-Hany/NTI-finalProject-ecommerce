@@ -1,0 +1,5 @@
+.header { border-bottom: 1px solid #eee; background: #fff; }
+.logo { color: var(--navy); font-size: 1.6rem; font-weight: 600; letter-spacing: 1px; text-decoration: none; }
+.links a { color: var(--navy); margin-left: 1.5rem; text-decoration: none; padding-bottom: 4px; }
+.links a.active { border-bottom: 2px solid var(--pink); }
+.hello { color: var(--navy); margin-left: 1.5rem; }
